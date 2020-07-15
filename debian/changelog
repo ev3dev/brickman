@@ -1,5 +1,8 @@
 brickman (0.11.0) bullseye; urgency=medium
 
+  * Fix compile error due to vala dbus bindings change
+  * debian: libev3devkit-dev (>= 0.6.0)
+  * debian: update debhelper version
   * lib/connman/Service: add new mDNS properties
   * BluetoothController: fix critical message due to missing sysfs attribute
   * Fix all of the DBusError warnings
@@ -13,7 +16,7 @@ brickman (0.11.0) bullseye; urgency=medium
   * openroberta: don't switch consoles
   * openroberta: restore LEDs to normal after run
 
- -- David Lechner <david@lechnology.com>  Tue, 14 Jul 2020 16:37:31 -0500
+ -- David Lechner <david@lechnology.com>  Tue, 14 Jul 2020 19:28:58 -0500
 
 brickman (0.10.0) testing; urgency=medium
 
