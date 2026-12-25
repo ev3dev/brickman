@@ -1,3 +1,19 @@
+brickman (0.11.1) UNRELEASED; urgency=medium
+
+  [ Project516 ]
+  * Fix build with current CMake and Vala.
+  * Fix a crash when adding a DNS address.
+  * Bluetooth: do not release a removed adapter twice.
+  * File browser: recover when the current directory is gone.
+
+  [ David Lechner ]
+  * File browser: do not show an error when a directory is deleted while it is
+    being opened.
+  * File browser: do not list files from the previous directory when another
+    one is opened before it has finished loading.
+
+ -- David Lechner <david@lechnology.com>  Fri, 25 Dec 2026 12:25:05 -0600
+
 brickman (0.11.0) bullseye; urgency=medium
 
   * Fix compile error due to vala dbus bindings change

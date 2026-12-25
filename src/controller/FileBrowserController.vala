@@ -40,6 +40,7 @@ namespace BrickManager {
         FileMonitor? monitor;
         File initial_directory;
         File? current_directory;
+        Cancellable? cancellable;
 
         public string display_name { get { return "File Browser"; } }
 
@@ -75,10 +76,10 @@ namespace BrickManager {
                         set_directory.begin (file, (obj, res) => {
                             try {
                                 set_directory.end (res);
+                            } catch (IOError.CANCELLED err) {
+                                // another directory was selected
                             } catch (Error err) {
-                                file_browser_window.loading = false;
-                                var dialog = new MessageDialog ("Error", err.message);
-                                dialog.show ();
+                                handle_error (file, err);
                             }
                         });
                     } else if ((mode & Posix.S_IXUSR) == Posix.S_IXUSR) {
@@ -135,12 +136,22 @@ namespace BrickManager {
                         dialog.show ();
                     }
                 } catch (Error err) {
-                    var dialog = new MessageDialog ("Error", err.message);
-                    dialog.show ();
+                    handle_error (file, err);
                 }
             });
             initial_directory = File.new_for_path (INITIAL_DIRECTORY);
             file_browser_window.file_selected (initial_directory);
+        }
+
+        void handle_error (File file, Error err) {
+            // it can be deleted after we checked that it exists
+            if (err is IOError.NOT_FOUND && !file.equal (initial_directory)) {
+                file_browser_window.file_selected (file.get_parent ());
+                return;
+            }
+            file_browser_window.loading = false;
+            var dialog = new MessageDialog ("Error", err.message);
+            dialog.show ();
         }
 
         async void set_directory (File directory) throws Error {
@@ -148,6 +159,9 @@ namespace BrickManager {
             file_browser_window.clear_files ();
             if (monitor != null)
                 monitor.cancel ();
+            if (cancellable != null)
+                cancellable.cancel ();
+            cancellable = new Cancellable ();
             monitor = directory.monitor_directory (FileMonitorFlags.NONE);
             monitor.changed.connect ((src, dest, event) => {
                 switch (event) {
@@ -198,7 +212,7 @@ namespace BrickManager {
                     file_browser_window.add_file (PARENT_DIRECTORY_TEXT, parent);
             }
             var enumerator = yield directory.enumerate_children_async ("",
-                FileQueryInfoFlags.NOFOLLOW_SYMLINKS);
+                FileQueryInfoFlags.NOFOLLOW_SYMLINKS, Priority.DEFAULT, cancellable);
             FileInfo info;
             // TODO: use next_files_async () instead?
             while ((info = enumerator.next_file ()) != null) {
