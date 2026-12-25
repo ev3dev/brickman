@@ -11,6 +11,7 @@ brickman (0.11.1) UNRELEASED; urgency=medium
     being opened.
   * File browser: do not list files from the previous directory when another
     one is opened before it has finished loading.
+  * Bluetooth: forget adapters and connections when bluetoothd stops.
 
  -- David Lechner <david@lechnology.com>  Fri, 25 Dec 2026 12:25:05 -0600
 

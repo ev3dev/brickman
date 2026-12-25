@@ -104,13 +104,20 @@ namespace BrickManager {
                     });
                 }, () => {
                     // Called when the bluez service is disappears (shutdown or crashed).
+                    // It is also called at startup if the service is not running.
                     main_window.loading = true;
+                    if (manager == null)
+                        return;
                     var devices = manager.get_devices ();
                     foreach (var device in devices) {
                         var menu_item = main_window.find_menu_item (device);
                         main_window.remove_menu_item (menu_item);
                     }
                     set_selected_adapter (null);
+                    adapter_list = new List<Adapter> ();
+                    adapter_count = 0;
+                    connection_count = 0;
+                    notify_property ("connected");
                     manager = null;
                 });
         }
