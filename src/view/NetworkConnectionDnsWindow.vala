@@ -107,8 +107,6 @@ namespace BrickManager {
             };
             add_button.pressed.connect (() => {
                 // TODO: validate values
-                // The signal copies the array up to its terminating null, which
-                // GenericArray.data does not have.
                 string[] new_list = addresses;
                 new_list += text_entry.text;
                 change_requested (new_list);
