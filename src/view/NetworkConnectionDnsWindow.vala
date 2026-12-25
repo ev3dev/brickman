@@ -31,11 +31,11 @@ namespace BrickManager {
 
         public string[] addresses {
             owned get {
-                var list = new GenericArray<string> ();
+                string[] list = {};
                 foreach (var child in scroll_vbox.children) {
-                    list.add (((Label)child).text);
+                    list += ((Label)child).text;
                 }
-                return list.data;
+                return list;
             }
             set {
                 while (scroll_vbox.child != null) {
@@ -107,12 +107,9 @@ namespace BrickManager {
             };
             add_button.pressed.connect (() => {
                 // TODO: validate values
-                var new_list = new GenericArray<string> ();
-                foreach (var addr in addresses) {
-                    new_list.add (addr);
-                }
-                new_list.add (text_entry.text);
-                change_requested (new_list.data);
+                string[] new_list = addresses;
+                new_list += text_entry.text;
+                change_requested (new_list);
                 weak_dialog.close ();
             });
             dialog_vbox.add (add_button);
