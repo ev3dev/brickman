@@ -199,7 +199,6 @@ namespace BrickManager {
             // if the selected adapter is removed, replace it with the first adapter
             // that is not the built-in adapter.
             adapter_list.remove (adapter);
-            adapter.unref (); // List<G>.remove () does not unref automatically
             adapter_count--;
             if (selected_adapter == adapter) {
                 set_selected_adapter (null);
