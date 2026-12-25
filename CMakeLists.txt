@@ -1,5 +1,5 @@
 cmake_minimum_required (VERSION 3.10)
-project ("brickman" LANGUAGES C VERSION 0.11.0)
+project ("brickman" LANGUAGES C VERSION 0.11.1)
 
 option (BRICKMAN_TEST "Build the desktop test version.")
 
@@ -165,15 +165,9 @@ endif (BRICKMAN_TEST)
 
 link_libraries(m)
 
-if (CMAKE_CROSSCOMPILING)
-    # These need to be added manually for some reason. It is important that they
-    # come after other calls to link_libraries or you will get linker errors.
-    link_libraries(pcre resolv pthread)
-endif(CMAKE_CROSSCOMPILING)
-
 find_package(Vala REQUIRED)
 include(ValaVersion)
-ensure_vala_version("0.24" MINIMUM)
+ensure_vala_version("0.56" MINIMUM)
 include(ValaPrecompile)
 
 # if the binary directory is a subdirectory of the source directory, it causes

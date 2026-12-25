@@ -1,11 +1,15 @@
 Source: brickman
 Section: embedded
-Priority: standard
+Priority: optional
 Maintainer: David Lechner <david@lechnology.com>
-Build-Depends: debhelper (>= 12), cmake, valac (>= 0.24),
-               libgirepository1.0-dev, libgudev-1.0-dev,
-               libev3devkit-dev (>= 0.6.0), netpbm
-Standards-Version: 4.5.0
+Build-Depends: debhelper-compat (= 13),
+    cmake,
+    libev3devkit-dev (>= 0.6.2),
+    libgirepository1.0-dev,
+    libgudev-1.0-dev,
+    netpbm,
+    valac (>= 0.56)
+Standards-Version: 4.7.2
 Homepage: https://www.ev3dev.org
 Vcs-Git: https://github.com/ev3dev/brickman.git
 Vcs-Browser: https://github.com/ev3dev/brickman

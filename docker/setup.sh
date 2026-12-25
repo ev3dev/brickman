@@ -5,11 +5,11 @@ set -e
 script_dir=$(dirname $(readlink -f "$0"))
 
 case $1 in
-    armel|armhf)
+    armel)
         arch=$1
         ;;
     *)
-        echo "Error: Must specify 'armel' or 'armhf'"
+        echo "Error: Must specify 'armel'"
         exit 1
         ;;
 esac
@@ -44,6 +44,8 @@ docker run \
     --detach \
     $image_name tail
 
-docker exec --tty $container_name cmake /src -DCMAKE_BUILD_TYPE=Debug
+docker exec --tty $container_name cmake /src \
+    -DCMAKE_TOOLCHAIN_FILE=/home/compiler/toolchain-$arch.cmake \
+    -DCMAKE_BUILD_TYPE=Debug
 
 echo "Done. You can now compile by running 'docker exec --tty $container_name make'"

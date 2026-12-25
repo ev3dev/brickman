@@ -1,10 +1,9 @@
-FROM ev3dev/debian-bullseye-armel-cross
+FROM ev3dev/debian-trixie-cross
 
 RUN sudo apt-get update && \
     DEBIAN_FRONTEND=noninteractive sudo apt-get install --yes --no-install-recommends \
-        cmake \
-        libev3devkit-dev \
-        libgirepository1.0-dev \
-        libgudev-1.0-dev \
+        libev3devkit-dev:armel \
+        libgirepository1.0-dev:armel \
+        libgudev-1.0-dev:armel \
         netpbm \
         valac

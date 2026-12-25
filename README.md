@@ -21,23 +21,19 @@ Get the code:
 
 To build for the EV3:
 
-*   Install [Docker] (requires Linux/macOS 10.10.3+/Window 10 Pro)
-*   Install QEMU (Linux only)
-
-        sudo apt-get install qemu-user-static
+*   Install [Docker]
 
 *   In the source code directory, run the Docker setup script
 
-        ./docker/setup.sh $ARCH
+        ./docker/setup.sh armel
 
-    Where `$ARCH` is `armel` (or `armhf` if you are building for RPi
-    or BeagleBone).  Output will be saved to a `build-$ARCH` directory.
+    Output will be saved to the `build-armel` directory.
 
 *   Build the code by running...
 
         docker exec --tty brickman_armel make install
 
-*   Copy the contents of `build-$ARCH/dist/` to the EV3 and run it.
+*   Copy the contents of `build-armel/dist/` to the EV3 and run it.
 
 [Docker]: https://www.docker.com/
 
