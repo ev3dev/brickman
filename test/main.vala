@@ -32,6 +32,8 @@ namespace BrickManager {
             var app = new Ev3devKit.ConsoleApp ();
 
             var activate_id = app.activate.connect (() => {
+                app.hold ();
+
                 // Ev3devKit.ConsoleApp creates a top level Gtk.Window.
                 var main_window = Gtk.Window.list_toplevels ().nth_data (0);
                 var control_panel = new ControlPanel ();
