@@ -39,21 +39,32 @@ namespace BrickManager {
         FileBrowserWindow file_browser_window;
         FileMonitor? monitor;
         File initial_directory;
+        File? current_directory;
 
         public string display_name { get { return "File Browser"; } }
 
         public void show_main_window () {
             if (file_browser_window == null) {
                 create_main_window ();
+            } else if (current_directory != null && !current_directory.query_exists ()) {
+                file_browser_window.file_selected (current_directory);
             }
             file_browser_window.show ();
+        }
+
+        File get_nearest_existing (File file) {
+            var nearest = file;
+            while (!nearest.query_exists () && nearest.has_prefix (initial_directory))
+                nearest = nearest.get_parent ();
+            return nearest;
         }
 
         void create_main_window () {
             file_browser_window = new FileBrowserWindow (display_name) {
                 sort_files_func = sort_files
             };
-            file_browser_window.file_selected.connect ((file) => {
+            file_browser_window.file_selected.connect ((selected) => {
+                var file = get_nearest_existing (selected);
                 try {
                     var file_info = file.query_info (file_attrs,
                         FileQueryInfoFlags.NOFOLLOW_SYMLINKS);
@@ -65,6 +76,7 @@ namespace BrickManager {
                             try {
                                 set_directory.end (res);
                             } catch (Error err) {
+                                file_browser_window.loading = false;
                                 var dialog = new MessageDialog ("Error", err.message);
                                 dialog.show ();
                             }
@@ -169,10 +181,14 @@ namespace BrickManager {
                     }
                     break;
                 case FileMonitorEvent.DELETED:
-                    file_browser_window.remove_file (src);
+                    if (src.equal (directory))
+                        file_browser_window.file_selected (directory);
+                    else
+                        file_browser_window.remove_file (src);
                     break;
                 }
             });
+            current_directory = directory;
             file_browser_window.current_directory = directory.get_path ();
             // Limit the browser to children of the initial directory.
             // Browsing the entire file system as root is probably a bad idea.
