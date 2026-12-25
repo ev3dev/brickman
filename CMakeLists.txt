@@ -199,7 +199,8 @@ PACKAGES
     linux
     ${BRICKMAN_TEST_PACKAGES}
 CUSTOM_VAPIS
-    bindings/*.vapi
+    bindings/GLib.vapi
+    bindings/Posix.vapi
 OPTIONS
     --target-glib=2.40
     --thread
