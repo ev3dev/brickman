@@ -2,7 +2,8 @@
 Description=Brick Manager
 Conflicts=getty@tty1.service
 Wants=systemd-logind.service
-After=systemd-logind.service getty@tty1.service
+After=systemd-logind.service
+Before=getty@tty1.service
 
 [Service]
 Type=simple
