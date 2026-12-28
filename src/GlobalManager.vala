@@ -65,25 +65,33 @@ namespace BrickManager {
 
         public GlobalManager () {
             device_manager = new Ev3devKit.Devices.DeviceManager ();
-            if (Ev3devKit.Devices.Cpu.get_model ().has_prefix ("LEGO MINDSTORMS EV3")) {
-                try {
-                    ev3_left_green_led = device_manager.get_led (
-                        Ev3devKit.Devices.Led.EV3_LEFT, "green");
-                    ev3_right_green_led = device_manager.get_led (
-                        Ev3devKit.Devices.Led.EV3_RIGHT, "green");
-                    ev3_left_red_led = device_manager.get_led (
-                        Ev3devKit.Devices.Led.EV3_LEFT, "red");
-                    ev3_right_red_led = device_manager.get_led (
-                        Ev3devKit.Devices.Led.EV3_RIGHT, "red");
-                    have_ev3_leds = true;
-                } catch (Error err) {
-                    warning ("%s", err.message);
-                }
+        }
+
+        // The lights appear a few seconds after brickman has started, so this can not
+        // be done only once in the constructor.
+        bool find_ev3_leds () {
+            if (have_ev3_leds)
+                return true;
+            if (!Ev3devKit.Devices.Cpu.get_model ().has_prefix ("LEGO MINDSTORMS EV3"))
+                return false;
+            try {
+                ev3_left_green_led = device_manager.get_led (
+                    Ev3devKit.Devices.Led.EV3_LEFT, "green");
+                ev3_right_green_led = device_manager.get_led (
+                    Ev3devKit.Devices.Led.EV3_RIGHT, "green");
+                ev3_left_red_led = device_manager.get_led (
+                    Ev3devKit.Devices.Led.EV3_LEFT, "red");
+                ev3_right_red_led = device_manager.get_led (
+                    Ev3devKit.Devices.Led.EV3_RIGHT, "red");
+                have_ev3_leds = true;
+            } catch (Error err) {
+                debug ("%s", err.message);
             }
+            return have_ev3_leds;
         }
 
         public void set_leds (LedState state) {
-            if (!have_ev3_leds)
+            if (!find_ev3_leds ())
                 return;
             try {
                 switch (state) {
