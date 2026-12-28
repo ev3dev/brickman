@@ -36,10 +36,23 @@ namespace BrickManager {
 
         static construct {
             try {
-                font =  Font.load ("fixed sans", 4);
+                font = load_font ();
             } catch (GLib.Error err) {
                 critical ("%s", err.message);
             }
+        }
+
+        static Font load_font () throws GLib.Error {
+            // Finding a font with fontconfig takes long on the EV3, so load the file
+            // directly if the screen has the resolution of the EV3 screen.
+            if (get_dpi () == 119) {
+                try {
+                    return Font.load_from_file ("/usr/share/fonts/X11/75dpi/helvR08.pcf.gz");
+                } catch (GLib.Error err) {
+                    warning ("%s", err.message);
+                }
+            }
+            return Font.load ("Adobe Helvetica", 4);
         }
 
         string _text = "???";
