@@ -72,7 +72,10 @@ namespace BrickManager {
                 var battery_controller = new BatteryController ();
                 home_window.add_controller (battery_controller);
                 var open_roberta_controller = new OpenRobertaController ();
-                home_window.add_controller (open_roberta_controller);
+                // openrobertalab is an optional package
+                if (FileUtils.test ("/usr/bin/openrobertalab", FileTest.EXISTS)) {
+                    home_window.add_controller (open_roberta_controller);
+                }
                 var about_controller = new AboutController ();
                 home_window.add_controller (about_controller);
 
