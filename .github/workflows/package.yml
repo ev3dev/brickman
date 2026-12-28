@@ -14,6 +14,7 @@ jobs:
   package:
     uses: ev3dev/.github/.github/workflows/debian-package.yml@v1
     with:
+      cross-build: true
       use-ev3dev-archive: true
       dry-run: ${{ github.event_name == 'workflow_dispatch' }}
     secrets: inherit
