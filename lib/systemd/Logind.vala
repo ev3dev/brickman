@@ -233,11 +233,11 @@ namespace Systemd.Logind {
 */
         public signal void prepare_for_shutdown (bool before_shutdown);
         void on_prepare_for_shutdown (bool before_shutdown) {
-            (before_shutdown);
+            prepare_for_shutdown (before_shutdown);
         }
         public signal void prepare_for_sleep (bool before_shutdown);
         void on_prepare_for_sleep (bool before_shutdown) {
-            (before_shutdown);
+            prepare_for_sleep (before_shutdown);
         }
 
         void on_properties_changed (string iface, HashTable<string,
