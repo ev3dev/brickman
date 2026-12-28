@@ -87,25 +87,62 @@ namespace BrickManager {
                 Systemd.Logind.Manager.get_system_manager.begin ((obj, res) => {
                     try {
                         logind_manager = Systemd.Logind.Manager.get_system_manager.end (res);
+                        // Many services start after brickman, so systemd stops brickman
+                        // after them. Do not wait for that. Quit when the progress bar
+                        // takes over the screen, so that there is no text in between.
+                        ulong is_active_id = 0;
+                        // The dialog stays on the screen, but another button press
+                        // would only give an error.
+                        bool shutting_down = false;
+                        logind_manager.prepare_for_shutdown.connect ((before_shutdown) => {
+                            if (is_active_id != 0) {
+                                app.disconnect (is_active_id);
+                                is_active_id = 0;
+                            }
+                            if (!before_shutdown) {
+                                // the shutdown was cancelled
+                                shutting_down = false;
+                                global_manager.set_leds (LedState.NORMAL);
+                                return;
+                            }
+                            global_manager.set_leds (LedState.BUSY);
+                            if (app.is_active) {
+                                is_active_id = app.notify["is-active"].connect (() => app.quit ());
+                            } else {
+                                app.quit ();
+                            }
+                        });
                         home_window.shutdown_dialog.power_off_button_pressed.connect (() => {
+                            if (shutting_down) {
+                                return;
+                            }
+                            shutting_down = true;
+                            // It takes a few seconds until the progress bar is there.
+                            global_manager.set_leds (LedState.BUSY);
                             logind_manager.power_off.begin (false, (obj, res) => {
                                 try {
                                     logind_manager.power_off.end (res);
-                                    global_manager.set_leds (LedState.BUSY);
-                                    app.quit ();
                                 } catch (Error err) {
+                                    shutting_down = false;
+                                    global_manager.set_leds (LedState.NORMAL);
                                     var dialog = new MessageDialog ("Error", err.message);
                                     dialog.show ();
                                 }
                             });
                         });
                         home_window.shutdown_dialog.reboot_button_pressed.connect (() => {
+                            if (shutting_down) {
+                                return;
+                            }
+                            shutting_down = true;
+                            // It takes a few seconds until the progress bar is there.
+                            global_manager.set_leds (LedState.BUSY);
                             logind_manager.reboot.begin (false, (obj, res) => {
                                 try {
                                     logind_manager.reboot.end (res);
-                                    global_manager.set_leds (LedState.BUSY);
-                                    app.quit ();
                                 } catch (Error err) {
+                                    shutting_down = false;
+                                    global_manager.set_leds (LedState.NORMAL);
                                     var dialog = new MessageDialog ("Error", err.message);
                                     dialog.show ();
                                 }
