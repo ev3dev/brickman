@@ -6,7 +6,9 @@ After=systemd-logind.service
 Before=getty@tty1.service
 
 [Service]
-Type=simple
+Type=notify
+# The first start after installing the image can be slow.
+TimeoutStartSec=5min
 ExecStart=/usr/sbin/brickman
 StandardInput=tty
 TTYPath=/dev/tty1

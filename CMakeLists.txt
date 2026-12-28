@@ -1,5 +1,5 @@
 cmake_minimum_required (VERSION 3.10)
-project ("brickman" LANGUAGES C VERSION 0.11.1)
+project ("brickman" LANGUAGES C VERSION 0.12.0)
 
 option (BRICKMAN_TEST "Build the desktop test version.")
 
@@ -151,6 +151,7 @@ else (grx-3.0_FOUND)
 endif (grx-3.0_FOUND)
 
 find_package(PkgConfig REQUIRED)
+list(APPEND DEPS_MODULES libsystemd)
 pkg_check_modules(DEPS REQUIRED ${DEPS_MODULES})
 add_definitions(${DEPS_CFLAGS})
 link_libraries(${DEPS_LIBRARIES})

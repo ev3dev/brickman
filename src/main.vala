@@ -26,6 +26,9 @@ using Ev3devKit.Ui;
 using Linux.VirtualTerminal;
 using Posix;
 
+[CCode (cname = "sd_notify", cheader_filename = "systemd/sd-daemon.h")]
+extern int sd_notify (int unset_environment, string state);
+
 namespace BrickManager {
     const string SPLASH_PNG = "splash.png";
 
@@ -113,6 +116,10 @@ namespace BrickManager {
                         dialog.show ();
                     }
                 });
+                // Tell systemd that the menu is on the screen. This signal comes each time
+                // the window is on top again, but only the first call has an effect,
+                // because it also removes the address of systemd from the environment.
+                home_window.shown.connect (() => sd_notify (1, "READY=1"));
                 home_window.show ();
                 global_manager.set_leds (LedState.NORMAL);
             });

@@ -7,6 +7,7 @@ Build-Depends: debhelper-compat (= 13),
     libev3devkit-dev (>= 0.6.2),
     libgirepository1.0-dev,
     libgudev-1.0-dev,
+    libsystemd-dev,
     netpbm,
     valac (>= 0.56)
 Standards-Version: 4.7.2
