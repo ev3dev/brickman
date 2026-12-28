@@ -30,27 +30,15 @@ using Posix;
 extern int sd_notify (int unset_environment, string state);
 
 namespace BrickManager {
-    const string SPLASH_PNG = "splash.png";
-
     // The global_manager is shared by all of the controller objects
     GlobalManager global_manager;
 
      public static int main (string[] args) {
         try {
+            // The progress bar stays on the screen until the menu is ready.
+            Environment.set_variable ("GRX_KEEP_SCREEN", "1", true);
             var app = new ConsoleApp ();
-
-            // Get something up on the screen ASAP.
-            var splash_path = Path.build_filename (DATA_DIR, SPLASH_PNG);
-            foreach (var dir in Environment.get_system_data_dirs ()) {
-                var new_path = Path.build_filename (dir, splash_path);
-                if (FileUtils.test (new_path, FileTest.EXISTS)) {
-                    splash_path = new_path;
-                    break;
-                }
-            }
-            if (!Grx.get_screen_context ().load_from_png (splash_path)) {
-                warning ("%s", "Could not load splash image.");
-            }
+            Environment.unset_variable ("GRX_KEEP_SCREEN");
 
             var activate_id = app.activate.connect (() => {
                 app.hold ();

@@ -3,7 +3,6 @@ set (files
     openroberta-connected16x16
     openroberta-idle12x9
     openroberta-idle16x16
-    splash
 )
 
 set (destination_directory ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME})
