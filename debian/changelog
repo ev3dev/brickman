@@ -1,3 +1,9 @@
+brickman (0.13.2) trixie; urgency=medium
+
+  * Show "Starting..." for Bluetooth and Wi-Fi until the service runs.
+
+ -- David Lechner <david@lechnology.com>  Tue, 29 Dec 2026 15:58:39 -0600
+
 brickman (0.13.1) trixie; urgency=medium
 
   * Center the text in the battery and make the tip of the battery smaller.
