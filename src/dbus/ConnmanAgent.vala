@@ -52,8 +52,35 @@ namespace BrickManager {
             //debug ("Released.");
         }
 
+        /**
+         * Gets a message for an error from ConnMan, such as "connect-failed".
+         *
+         * The messages must be short because the screen is small.
+         */
+        static string get_error_message (string err) {
+            switch (err) {
+            case "connect-failed":
+                return "Could not connect";
+            case "out-of-range":
+                return "Out of range";
+            case "invalid-key":
+                return "Wrong password";
+            case "auth-failed":
+            case "login-failed":
+                return "Login failed";
+            case "dhcp-failed":
+                return "No IP address";
+            case "pin-missing":
+                return "PIN missing";
+            case "blocked":
+                return "Blocked";
+            default:
+                return err;
+            }
+        }
+
         public async void report_error (ObjectPath service_path, string err) throws DBusError, IOError, ConnmanAgentError {
-            var dialog = new MessageDialog ("Error", err);
+            var dialog = new MessageDialog ("Error", get_error_message (err));
             dialog.show ();
             // TODO: get user feedback for retry
             //throw new ConnmanAgentError.RETRY ("User requested retry.");
