@@ -61,6 +61,11 @@ using Ev3devKit.Ui;
             }
         }
 
+        public string loading_text {
+            get { return loading_label.text; }
+            set { loading_label.text = value; }
+        }
+
         public Box content_vbox { get; private set; }
 
         protected BrickManagerWindow () {
@@ -92,9 +97,14 @@ using Ev3devKit.Ui;
         }
 
         void set_active_child () {
-            window_stack.active_child = _available
-            ? (_loading ? (Widget)loading_label : content_vbox)
-            : not_available_label;
+            // While loading, it is not known yet if it is available.
+            if (_loading) {
+                window_stack.active_child = loading_label;
+            } else if (_available) {
+                window_stack.active_child = content_vbox;
+            } else {
+                window_stack.active_child = not_available_label;
+            }
         }
     }
  }

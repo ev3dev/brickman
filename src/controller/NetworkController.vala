@@ -91,6 +91,7 @@ namespace BrickManager {
             wifi_status_bar_item = new WifiStatusBarItem ();
 
             wifi_window = new WifiWindow () {
+                loading_text = "Starting...",
                 loading = true,
                 available = false
             };

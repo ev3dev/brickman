@@ -65,9 +65,6 @@ namespace BrickManager {
                     connect_async.begin ((obj, res) => {
                         try {
                             connect_async.end (res);
-                            if (open_roberta_window != null) {
-                                open_roberta_window.loading = false;
-                            }
                             available = true;
                         } catch (IOError err) {
                             warning ("%s", err.message);
@@ -96,9 +93,7 @@ namespace BrickManager {
         }
 
         void init_main_window () {
-            open_roberta_window = new OpenRobertaWindow (display_name) {
-                loading = !available
-            };
+            open_roberta_window = new OpenRobertaWindow (display_name);
 
             bind_property ("available", open_roberta_window, "available",
                 BindingFlags.SYNC_CREATE);

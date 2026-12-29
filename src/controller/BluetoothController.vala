@@ -53,6 +53,7 @@ namespace BrickManager {
         public BluetoothController () {
             adapter_list = new List<Adapter> ();
             main_window = new BluetoothWindow (display_name) {
+                loading_text = "Starting...",
                 loading = true,
                 available = false
             };
