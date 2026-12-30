@@ -269,10 +269,17 @@ namespace BrickManager {
             });
             main_window.add_menu_item (menu_item);
 
+            // Pairing normally needs the user's OK, so do not ask again each time the
+            // device uses a service, no matter which side started the pairing.
+            weak Device weak_device = device;
+            device.notify["paired"].connect (() => {
+                if (weak_device.paired)
+                    weak_device.trusted = true;
+            });
+
             // Bluez DBus API does not have a global "connected" property so we
             // have to keep track of all of the connections ourselves in order
             // to make the Bluetooth status bar icon work.
-            weak Device weak_device = device;
             device.notify["connected"].connect (() => {
                 if (weak_device.connected)
                     connection_count++;
@@ -311,7 +318,6 @@ namespace BrickManager {
         async void pair_device (Device device) {
             try {
                 yield device.pair ();
-                device.trusted = true;
             } catch (Error err) {
                 var dialog = new MessageDialog ("Error", err.message);
                 dialog.show ();
