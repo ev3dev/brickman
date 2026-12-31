@@ -48,6 +48,8 @@ namespace BrickManager {
 
         signal void canceled ();
 
+        signal void input_expired (string service_path);
+
         public ConnmanAgent () {
             user_informed = new GenericSet<string> (str_hash, str_equal);
         }
@@ -74,6 +76,16 @@ namespace BrickManager {
         [DBus (visible = false)]
         public bool is_user_informed (Service service) {
             return user_informed.contains (service.object_path);
+        }
+
+        /**
+         * Closes the dialog that asks for the password of a service, if it is open.
+         *
+         * ConnMan does not tell the agent if it stops waiting for the password.
+         */
+        [DBus (visible = false)]
+        public void close_input_dialog (Service service) {
+            input_expired (service.object_path);
         }
 
         public async void release () throws DBusError, IOError {
@@ -163,9 +175,16 @@ namespace BrickManager {
                     var message_dialog = new MessageDialog ("Info", "Request was canceled.");
                     message_dialog.show ();
                 });
+                var expired_handler_id = input_expired.connect ((path) => {
+                    if (path == service_path) {
+                        dialog.responded (false);
+                        dialog.close ();
+                    }
+                });
                 dialog.show ();
                 yield;
                 SignalHandler.disconnect (this, handler_id);
+                SignalHandler.disconnect (this, expired_handler_id);
                 if (dialog_canceled) {
                     user_informed.add (service_path);
                     throw new ConnmanAgentError.CANCELED ("Canceled by the user.");

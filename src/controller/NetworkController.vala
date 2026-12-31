@@ -521,6 +521,7 @@ namespace BrickManager {
             } catch (Error err) {
                 // ConnMan usually tells the agent about the reason first
                 if (!agent.is_user_informed (service)) {
+                    agent.close_input_dialog (service);
                     var dialog = new ErrorDialog ("Could not connect", err);
                     dialog.show ();
                 }
