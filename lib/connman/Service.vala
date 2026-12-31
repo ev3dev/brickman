@@ -381,21 +381,8 @@ namespace Connman {
             return service;
         }
 
-        public async void connect_service (bool long_timeout = false) throws DBusError, IOError {
-            if (long_timeout)
-                try {
-                    yield ((DBusProxy)dbus_proxy).call ("Connect", null,
-                        DBusCallFlags.NONE, 300000);
-                } catch (IOError ioerr) {
-                    throw ioerr;
-                } catch (Error err) {
-                    // This should only happen if we were using cancellable
-                    // but we are not. Just catching it here to prevent compiler
-                    // warning.
-                    critical ("%s", err.message);
-                }
-            else
-                yield dbus_proxy.connect ();
+        public async void connect_service () throws DBusError, IOError {
+            yield dbus_proxy.connect ();
         }
 
         public async void disconnect_service () throws DBusError, IOError {
@@ -684,6 +671,9 @@ namespace net.connman {
         [DBus (name = "SetProperty")]
         public abstract void set_property_sync(string name, Variant? value) throws DBusError, IOError;
         public abstract async void clear_property(string name) throws DBusError, IOError;
+        // ConnMan waits up to 10 minutes for the password (InputRequestTimeout in the
+        // ev3dev-connman-config package) and then up to 2 minutes for the connection.
+        [DBus (timeout = 780000)]
         public abstract async void connect() throws DBusError, IOError;
         public abstract async void disconnect() throws DBusError, IOError;
         public abstract async void remove() throws DBusError, IOError;

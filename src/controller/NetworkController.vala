@@ -512,7 +512,7 @@ namespace BrickManager {
         void handle_wifi_action (Service service) {
             switch (service.state) {
             case ServiceState.IDLE:
-                service.connect_service.begin (true, (obj, res) => {
+                service.connect_service.begin ((obj, res) => {
                     try {
                         service.connect_service.end (res);
                     } catch (Error err) {
@@ -563,8 +563,7 @@ namespace BrickManager {
             } else {
                 try {
                     connection_window.is_connect_busy = true;
-                    // Do long timeout for WiFi since we have to wait for password entry
-                    yield service.connect_service (service.service_type == "wifi");
+                    yield service.connect_service ();
                 } catch (Error err) {
                     var dialog = new ErrorDialog ("Could not connect", err);
                     dialog.show ();
