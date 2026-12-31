@@ -1,3 +1,18 @@
+brickman (0.14.0) trixie; urgency=medium
+
+  * Underscores are not cut off anymore in the File Browser.
+  * Error messages say what did not work.
+  * Show some errors of Bluetooth and networks that were only in the log.
+  * Show only one message if a network connection fails.
+  * Trust every Bluetooth device that is paired, so that there are no more questions
+    when it connects.
+  * Allow more time for pairing.
+  * Do not close the page of a Bluetooth device when another device is removed.
+  * Close the password dialog if ConnMan stops waiting for the password.
+  * Ignore a second press on "Connect".
+
+ -- David Lechner <david@lechnology.com>  Wed, 30 Dec 2026 20:36:46 -0600
+
 brickman (0.13.2) trixie; urgency=medium
 
   * Show "Starting..." for Bluetooth and Wi-Fi until the service runs.
