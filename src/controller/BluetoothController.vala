@@ -261,8 +261,10 @@ namespace BrickManager {
                     remove_device.begin (device));
                 device_window.network_selected.connect (() =>
                     show_network_requested (device.alias));
-                var handler_id = manager.device_removed.connect (() =>
-                    weak_device_window.close ());
+                var handler_id = manager.device_removed.connect ((removed_device) => {
+                    if (removed_device == device)
+                        weak_device_window.close ();
+                });
                 device_window.weak_ref (() =>
                     SignalHandler.disconnect (manager, handler_id));
                 device_window.show ();
