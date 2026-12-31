@@ -43,6 +43,8 @@ namespace BrickManager {
         Binding? status_bar_item_binding;
         bool status_bar_item_binding_is_tether;
         ConnmanAgent agent;
+        // Services where ConnMan has not answered the call to connect yet
+        GenericSet<string> connecting_services;
         ObjectPath agent_object_path;
         Manager? manager;
         Technology? wifi_technology;
@@ -77,6 +79,7 @@ namespace BrickManager {
             technology_map = new HashTable<weak Technology, weak CheckboxMenuItem> (null, null);
             service_map = new HashTable<weak Service, weak NetworkConnectionMenuItem> (null, null);
             wifi_service_map = new HashTable<weak Service, weak WifiMenuItem> (null, null);
+            connecting_services = new GenericSet<string> (str_hash, str_equal);
             status_window = new NetworkStatusWindow (display_name) {
                 loading = true
             };
@@ -511,9 +514,15 @@ namespace BrickManager {
             info_window.show ();
         }
 
-        // Returns false if the connection failed
+        // Returns false if the connection failed or if it is already being made
         async bool connect_to_service (Service service) {
+            string path = service.object_path;
+            // The button can be pressed again before the password dialog is on the screen
+            if (connecting_services.contains (path)) {
+                return false;
+            }
             bool success = false;
+            connecting_services.add (path);
             agent.clear_user_informed (service);
             try {
                 yield service.connect_service ();
@@ -526,6 +535,7 @@ namespace BrickManager {
                     dialog.show ();
                 }
             }
+            connecting_services.remove (path);
             return success;
         }
 
