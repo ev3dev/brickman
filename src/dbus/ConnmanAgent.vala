@@ -43,9 +43,37 @@ namespace BrickManager {
         [DBus (visible = false)]
         public Manager? manager { get; set; }
 
+        // Services where the user already knows why the connection failed or ended
+        GenericSet<string> user_informed;
+
         signal void canceled ();
 
         public ConnmanAgent () {
+            user_informed = new GenericSet<string> (str_hash, str_equal);
+        }
+
+        /**
+         * Call this before connecting to a service.
+         */
+        [DBus (visible = false)]
+        public void clear_user_informed (Service service) {
+            user_informed.remove (service.object_path);
+        }
+
+        /**
+         * Call this if the user stops the connection.
+         */
+        [DBus (visible = false)]
+        public void set_user_informed (Service service) {
+            user_informed.add (service.object_path);
+        }
+
+        /**
+         * True if the agent has shown why the connection failed or if the user stopped it.
+         */
+        [DBus (visible = false)]
+        public bool is_user_informed (Service service) {
+            return user_informed.contains (service.object_path);
         }
 
         public async void release () throws DBusError, IOError {
@@ -80,6 +108,7 @@ namespace BrickManager {
         }
 
         public async void report_error (ObjectPath service_path, string err) throws DBusError, IOError, ConnmanAgentError {
+            user_informed.add (service_path);
             var dialog = new MessageDialog ("Could not connect", get_error_message (err));
             dialog.show ();
             // TODO: get user feedback for retry
@@ -138,6 +167,7 @@ namespace BrickManager {
                 yield;
                 SignalHandler.disconnect (this, handler_id);
                 if (dialog_canceled) {
+                    user_informed.add (service_path);
                     throw new ConnmanAgentError.CANCELED ("Canceled by the user.");
                 }
             }

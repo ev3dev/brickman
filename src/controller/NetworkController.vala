@@ -483,10 +483,12 @@ namespace BrickManager {
             });
             info_window.action_selected.connect (() => handle_wifi_action (service));
             info_window.forget_selected.connect (() => {
+                agent.set_user_informed (service);
                 service.remove.begin ((obj, res) => {
                     try {
                         service.remove.end (res);
                     } catch (Error err) {
+                        agent.clear_user_informed (service);
                         var dialog = new ErrorDialog ("Could not forget", err);
                         dialog.show ();
                     }
@@ -509,17 +511,27 @@ namespace BrickManager {
             info_window.show ();
         }
 
+        // Returns false if the connection failed
+        async bool connect_to_service (Service service) {
+            bool success = false;
+            agent.clear_user_informed (service);
+            try {
+                yield service.connect_service ();
+                success = true;
+            } catch (Error err) {
+                // ConnMan usually tells the agent about the reason first
+                if (!agent.is_user_informed (service)) {
+                    var dialog = new ErrorDialog ("Could not connect", err);
+                    dialog.show ();
+                }
+            }
+            return success;
+        }
+
         void handle_wifi_action (Service service) {
             switch (service.state) {
             case ServiceState.IDLE:
-                service.connect_service.begin ((obj, res) => {
-                    try {
-                        service.connect_service.end (res);
-                    } catch (Error err) {
-                        var dialog = new ErrorDialog ("Could not connect", err);
-                        dialog.show ();
-                    }
-                });
+                connect_to_service.begin (service);
                 break;
             case ServiceState.FAILURE:
                 service.remove.begin ((obj, res) => {
@@ -536,10 +548,12 @@ namespace BrickManager {
             case ServiceState.READY:
             case ServiceState.DISCONNECT:
             case ServiceState.ONLINE:
+                agent.set_user_informed (service);
                 service.disconnect_service.begin ((obj, res) => {
                     try {
                         service.disconnect_service.end (res);
                     } catch (Error err) {
+                        agent.clear_user_informed (service);
                         var dialog = new ErrorDialog ("Could not disconnect", err);
                         dialog.show ();
                     }
@@ -554,19 +568,17 @@ namespace BrickManager {
             if (disconnect) {
                 try {
                     connection_window.is_connect_busy = true;
+                    agent.set_user_informed (service);
                     yield service.disconnect_service ();
                 } catch (Error err) {
+                    agent.clear_user_informed (service);
                     var dialog = new ErrorDialog ("Could not disconnect", err);
                     dialog.show ();
                     connection_window.is_connect_busy = false;
                 }
             } else {
-                try {
-                    connection_window.is_connect_busy = true;
-                    yield service.connect_service ();
-                } catch (Error err) {
-                    var dialog = new ErrorDialog ("Could not connect", err);
-                    dialog.show ();
+                connection_window.is_connect_busy = true;
+                if (!yield connect_to_service (service)) {
                     connection_window.is_connect_busy = false;
                 }
             }
