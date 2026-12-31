@@ -86,7 +86,7 @@ namespace BrickManager {
                         try {
                             port.set_device (item);
                         } catch (Error err) {
-                            var error_dialog = new MessageDialog ("Error", err.message);
+                            var error_dialog = new ErrorDialog ("Could not set device", err);
                             error_dialog.show ();
                         }
                     });
@@ -107,7 +107,7 @@ namespace BrickManager {
                         try {
                             port.set_mode (item);
                         } catch (Error err) {
-                            var error_dialog = new MessageDialog ("Error", err.message);
+                            var error_dialog = new ErrorDialog ("Could not set mode", err);
                             error_dialog.show ();
                         }
                     });
@@ -197,7 +197,7 @@ namespace BrickManager {
                                 value_dialog.value_text += " %s".printf (sensor.units);
                         } catch (Error err) {
                             value_dialog.close ();
-                            var error_dialog = new MessageDialog ("Error", err.message);
+                            var error_dialog = new ErrorDialog ("Could not read sensor", err);
                             error_dialog.show ();
                             // this Timeout is removed by the value_dialog.closed handler
                             // so we just fall through and return CONTINUE here instead
@@ -222,7 +222,7 @@ namespace BrickManager {
                         try {
                             sensor.set_mode (item);
                         } catch (Error err) {
-                            var error_dialog = new MessageDialog ("Error", err.message);
+                            var error_dialog = new ErrorDialog ("Could not set mode", err);
                             error_dialog.show ();
                         }
                     });
@@ -243,7 +243,7 @@ namespace BrickManager {
                         try {
                             sensor.send_command (item);
                         } catch (Error err) {
-                            var error_dialog = new MessageDialog ("Error", err.message);
+                            var error_dialog = new ErrorDialog ("Could not send command", err);
                             error_dialog.show ();
                         }
                     });

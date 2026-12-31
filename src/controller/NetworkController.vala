@@ -330,7 +330,7 @@ namespace BrickManager {
                     try {
                         technology.scan.end (res);
                     } catch (Error err) {
-                        var dialog = new MessageDialog ("Error", err.message);
+                        var dialog = new ErrorDialog ("Could not scan", err);
                         dialog.show ();
                     }
                     wifi_window.scanning = false;
@@ -487,7 +487,7 @@ namespace BrickManager {
                     try {
                         service.remove.end (res);
                     } catch (Error err) {
-                        var dialog = new MessageDialog ("Error", err.message);
+                        var dialog = new ErrorDialog ("Could not forget", err);
                         dialog.show ();
                     }
                 });
@@ -516,7 +516,7 @@ namespace BrickManager {
                     try {
                         service.connect_service.end (res);
                     } catch (Error err) {
-                        var dialog = new MessageDialog ("Error", err.message);
+                        var dialog = new ErrorDialog ("Could not connect", err);
                         dialog.show ();
                     }
                 });
@@ -526,7 +526,7 @@ namespace BrickManager {
                     try {
                         service.remove.end (res);
                     } catch (Error err) {
-                        var dialog = new MessageDialog ("Error", err.message);
+                        var dialog = new ErrorDialog ("Could not reset", err);
                         dialog.show ();
                     }
                 });
@@ -540,7 +540,7 @@ namespace BrickManager {
                     try {
                         service.disconnect_service.end (res);
                     } catch (Error err) {
-                        var dialog = new MessageDialog ("Error", err.message);
+                        var dialog = new ErrorDialog ("Could not disconnect", err);
                         dialog.show ();
                     }
                 });
@@ -556,7 +556,7 @@ namespace BrickManager {
                     connection_window.is_connect_busy = true;
                     yield service.disconnect_service ();
                 } catch (Error err) {
-                    var dialog = new MessageDialog ("Error", err.message);
+                    var dialog = new ErrorDialog ("Could not disconnect", err);
                     dialog.show ();
                     connection_window.is_connect_busy = false;
                 }
@@ -566,7 +566,7 @@ namespace BrickManager {
                     // Do long timeout for WiFi since we have to wait for password entry
                     yield service.connect_service (service.service_type == "wifi");
                 } catch (Error err) {
-                    var dialog = new MessageDialog ("Error", err.message);
+                    var dialog = new ErrorDialog ("Could not connect", err);
                     dialog.show ();
                     connection_window.is_connect_busy = false;
                 }

@@ -60,11 +60,11 @@ namespace BrickManager {
         static string get_error_message (string err) {
             switch (err) {
             case "connect-failed":
-                return "Could not connect";
+                return "The connection failed.";
             case "out-of-range":
                 return "Out of range";
             case "invalid-key":
-                return "Wrong password";
+                return "Password not accepted";
             case "auth-failed":
             case "login-failed":
                 return "Login failed";
@@ -73,14 +73,14 @@ namespace BrickManager {
             case "pin-missing":
                 return "PIN missing";
             case "blocked":
-                return "Blocked";
+                return "Rejected by the network";
             default:
                 return err;
             }
         }
 
         public async void report_error (ObjectPath service_path, string err) throws DBusError, IOError, ConnmanAgentError {
-            var dialog = new MessageDialog ("Error", get_error_message (err));
+            var dialog = new MessageDialog ("Could not connect", get_error_message (err));
             dialog.show ();
             // TODO: get user feedback for retry
             //throw new ConnmanAgentError.RETRY ("User requested retry.");

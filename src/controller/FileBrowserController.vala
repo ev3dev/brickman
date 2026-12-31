@@ -127,7 +127,7 @@ namespace BrickManager {
                                 warning ("Failed to create error log: %s", err.message);
                             }
                         } catch (SpawnError err) {
-                            var dialog = new MessageDialog ("Error", err.message);
+                            var dialog = new ErrorDialog ("Could not start", err);
                             dialog.show ();
                         }
                     } else {
@@ -150,7 +150,7 @@ namespace BrickManager {
                 return;
             }
             file_browser_window.loading = false;
-            var dialog = new MessageDialog ("Error", err.message);
+            var dialog = new ErrorDialog ("Could not open", err);
             dialog.show ();
         }
 

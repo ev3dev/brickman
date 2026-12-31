@@ -116,7 +116,7 @@ namespace BrickManager {
                                 } catch (Error err) {
                                     shutting_down = false;
                                     global_manager.set_leds (LedState.NORMAL);
-                                    var dialog = new MessageDialog ("Error", err.message);
+                                    var dialog = new ErrorDialog ("Could not power off", err);
                                     dialog.show ();
                                 }
                             });
@@ -134,13 +134,13 @@ namespace BrickManager {
                                 } catch (Error err) {
                                     shutting_down = false;
                                     global_manager.set_leds (LedState.NORMAL);
-                                    var dialog = new MessageDialog ("Error", err.message);
+                                    var dialog = new ErrorDialog ("Could not reboot", err);
                                     dialog.show ();
                                 }
                             });
                         });
                     } catch (IOError err) {
-                        var dialog = new MessageDialog ("Error", err.message);
+                        var dialog = new ErrorDialog ("Shutdown not available", err);
                         dialog.show ();
                     }
                 });

@@ -310,7 +310,7 @@ namespace BrickManager {
             try {
                 yield device.adapter.remove_device (device);
             } catch (Error err) {
-                var dialog = new MessageDialog ("Error", err.message);
+                var dialog = new ErrorDialog ("Could not remove", err);
                 dialog.show ();
             }
         }
@@ -319,7 +319,7 @@ namespace BrickManager {
             try {
                 yield device.pair ();
             } catch (Error err) {
-                var dialog = new MessageDialog ("Error", err.message);
+                var dialog = new ErrorDialog ("Could not pair", err);
                 dialog.show ();
             }
         }
@@ -328,7 +328,7 @@ namespace BrickManager {
             try {
                 yield device.disconnect_device ();
             } catch (Error err) {
-                var dialog = new MessageDialog ("Error", err.message);
+                var dialog = new ErrorDialog ("Could not disconnect", err);
                 dialog.show ();
             }
         }
@@ -337,7 +337,7 @@ namespace BrickManager {
             try {
                 yield device.connect_device ();
             } catch (Error err) {
-                var dialog = new MessageDialog ("Error", err.message);
+                var dialog = new ErrorDialog ("Could not connect", err);
                 dialog.show ();
             }
         }

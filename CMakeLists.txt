@@ -76,6 +76,7 @@ set (BRICKMAN_COMMON_SOURCE_FILES
     src/view/BrickManagerWindow.vala
     src/view/ConnmanAgentInputDialog.vala
     src/view/DeviceBrowserWindow.vala
+    src/view/ErrorDialog.vala
     src/view/FileBrowserWindow.vala
     src/view/HomeWindow.vala
     src/view/MotorBrowserWindow.vala
