@@ -184,6 +184,9 @@ namespace org.bluez {
         public abstract async void disconnect () throws DBusError, IOError;
         public abstract async void connect_profile (string uuid) throws DBusError, IOError;
         public abstract async void disconnect_profile (string uuid) throws DBusError, IOError;
+        // The user has to compare the numbers and accept on both sides. BlueZ itself
+        // gives up after 2 minutes.
+        [DBus (timeout = 180000)]
         public abstract async void pair () throws DBusError, IOError;
         public abstract async void cancel_pairing () throws DBusError, IOError;
 
