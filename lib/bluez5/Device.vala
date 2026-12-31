@@ -167,7 +167,7 @@ namespace Bluez5 {
             yield dbus_proxy.disconnect_profile (uuid);
         }
 
-        public async void pair () throws DBusError, IOError {
+        public async void pair () throws DBusError, IOError, BlueZError {
             yield dbus_proxy.pair ();
         }
 
@@ -187,7 +187,7 @@ namespace org.bluez {
         // The user has to compare the numbers and accept on both sides. BlueZ itself
         // gives up after 2 minutes.
         [DBus (timeout = 180000)]
-        public abstract async void pair () throws DBusError, IOError;
+        public abstract async void pair () throws DBusError, IOError, Bluez5.BlueZError;
         public abstract async void cancel_pairing () throws DBusError, IOError;
 
         public abstract string address { owned get; }

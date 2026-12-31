@@ -142,7 +142,7 @@ namespace Bluez5 {
             yield dbus_proxy.stop_discovery ();
         }
 
-        public async void remove_device (Device device) throws DBusError, IOError {
+        public async void remove_device (Device device) throws DBusError, IOError, BlueZError {
             var path = new ObjectPath (device.object_path);
             yield dbus_proxy.remove_device (path);
         }
@@ -154,7 +154,7 @@ namespace org.bluez {
     public interface Adapter1 : Object {
         public abstract async void start_discovery () throws DBusError, IOError;
         public abstract async void stop_discovery () throws DBusError, IOError;
-        public abstract async void remove_device (ObjectPath device) throws DBusError, IOError;
+        public abstract async void remove_device (ObjectPath device) throws DBusError, IOError, Bluez5.BlueZError;
 
         public abstract string address { owned get; }
         public abstract string name { owned get; }
